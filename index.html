@@ -3,327 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bandana Fighters — Admin</title>
+<title>Bandana Fighters - Admin Panel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
-:root{
-  --gold:#ffd700;--cyan:#00d4ff;--green:#00e676;--red:#ff3b3b;
-  --blue:#4a9eff;--purple:#b44aff;--pink:#ff4aaa;--orange:#ff8c00;
-  --text:#e8f0ff;--muted:#7a90b8;
-}
-body{
-  background:linear-gradient(135deg,#0e1628 0%,#1a2540 100%);
-  min-height:100vh;color:var(--text);
-  font-family:'Share Tech Mono',monospace;
-}
+body{background:linear-gradient(135deg,#0e1628 0%,#1a2540 100%);min-height:100vh;color:#e8f0ff;font-family:'Share Tech Mono',monospace;padding:20px;}
+h1{font-family:'Orbitron',sans-serif;font-size:24px;color:#ffd700;text-align:center;margin-bottom:20px;text-shadow:0 0 20px rgba(255,215,0,.5);}
 
-/* ── LOGIN ── */
-.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}
-.login-box{
-  width:min(420px,100%);
-  background:rgba(14,22,40,.97);
-  border:1px solid rgba(74,158,255,.3);
-  border-radius:20px;padding:36px;
-  box-shadow:0 20px 60px rgba(0,0,0,.6);
+/* LOGIN */
+.login-box{max-width:400px;margin:100px auto 30px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;}
+.input-group{margin-bottom:16px;}
+.input-group label{display:block;font-size:10px;color:#7a90b8;margin-bottom:6px;letter-spacing:2px;}
+.input-group input,.input-group select,.input-group textarea{
+  width:100%;background:rgba(0,20,10,.9);border:1px solid rgba(0,230,118,.3);
+  color:#00ff41;font-family:'Share Tech Mono',monospace;font-size:13px;padding:12px;border-radius:4px;outline:none;
 }
-.login-box h1{
-  font-family:'Orbitron',sans-serif;font-size:22px;
-  color:var(--gold);text-align:center;margin-bottom:6px;
-  text-shadow:0 0 24px rgba(255,215,0,.5);
-}
-.login-box p{font-size:10px;color:var(--muted);text-align:center;margin-bottom:28px;letter-spacing:2px;}
+.input-group textarea{min-height:80px;resize:vertical;}
 
-/* ── NAV ── */
-nav{
-  background:rgba(8,12,22,.98);
-  border-bottom:2px solid rgba(74,158,255,.2);
-  padding:0 20px;
-  display:flex;align-items:center;gap:0;
-  position:sticky;top:0;z-index:100;
-  overflow-x:auto;white-space:nowrap;
-}
-nav::-webkit-scrollbar{display:none;}
-.logo{
-  font-family:'Orbitron',sans-serif;font-size:13px;
-  color:var(--gold);margin-right:20px;padding:16px 0;
-  text-shadow:0 0 12px rgba(255,215,0,.4);flex-shrink:0;
-}
-.nav-tab{
-  padding:18px 14px;font-size:10px;letter-spacing:1px;
-  color:var(--muted);cursor:pointer;
-  border-bottom:3px solid transparent;transition:all .2s;flex-shrink:0;
-}
-.nav-tab:hover{color:var(--text);}
-.nav-tab.active{color:var(--cyan);border-bottom-color:var(--cyan);}
-.nav-logout{
-  margin-left:auto;font-size:9px;color:var(--red);
-  cursor:pointer;padding:18px 0;flex-shrink:0;
-}
-.nav-logout:hover{opacity:.7;}
+/* BUTTONS */
+.btn{background:linear-gradient(180deg,#4a9eff 0%,#1a52a8 100%);border:none;color:#fff;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;padding:13px 20px;border-radius:50px;cursor:pointer;width:100%;margin-top:8px;transition:opacity .2s;}
+.btn:hover{opacity:.85;}
+.btn.green{background:linear-gradient(180deg,#00e676 0%,#008040 100%);}
+.btn.red{background:linear-gradient(180deg,#ff5252 0%,#a81010 100%);}
+.btn.orange{background:linear-gradient(180deg,#ff8c00 0%,#a05000 100%);}
+.btn.cyan{background:linear-gradient(180deg,#00d4ff 0%,#007a9e 100%);}
+.btn.gold{background:linear-gradient(180deg,#ffd700 0%,#a07800 100%);color:#111;}
+.btn.purple{background:linear-gradient(180deg,#b44aff 0%,#6a00c8 100%);}
+.btn.dark-red{background:linear-gradient(180deg,#cc0000 0%,#550000 100%);}
+.btn.pink{background:linear-gradient(180deg,#ff4aaa 0%,#a8005a 100%);}
 
-/* ── LAYOUT ── */
-.main{max-width:1180px;margin:0 auto;padding:24px 16px;}
-.tab-pane{display:none;}
-.tab-pane.active{display:block;}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;}
+/* TABS */
+.tabs{display:flex;gap:8px;margin-bottom:20px;max-width:900px;margin-left:auto;margin-right:auto;}
+.tab-btn{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 8px;color:#7a90b8;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;cursor:pointer;text-align:center;letter-spacing:1px;transition:all .2s;}
+.tab-btn.active{background:rgba(74,158,255,.15);border-color:rgba(74,158,255,.4);color:#4a9eff;}
+.tab-btn.active.t-orange{background:rgba(255,140,0,.15);border-color:rgba(255,140,0,.4);color:#ff8c00;}
+.tab-btn.active.t-red{background:rgba(255,59,59,.15);border-color:rgba(255,59,59,.4);color:#ff5252;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
 
-/* ── CARDS ── */
-.card{
-  background:rgba(14,20,36,.97);
-  border:1px solid rgba(255,255,255,.09);
-  border-radius:20px;padding:20px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 30px rgba(0,0,0,.35);
-  display:flex;flex-direction:column;gap:10px;
-}
-.card-title{
-  font-family:'Orbitron',sans-serif;font-size:11px;
-  letter-spacing:2px;margin-bottom:4px;
-}
-.gold{color:var(--gold);} .cyan{color:var(--cyan);} .red{color:var(--red);}
-.green{color:var(--green);} .purple{color:var(--purple);} .pink{color:var(--pink);}
-.blue{color:var(--blue);} .orange{color:var(--orange);}
+/* DASHBOARD */
+.dashboard{display:none;max-width:900px;margin:0 auto;}
+.dashboard.active{display:block;}
+.section-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px;margin-bottom:20px;}
+.section-box h2{font-family:'Orbitron',sans-serif;font-size:13px;margin-bottom:16px;color:#00d4ff;}
+.section-box h2.gold{color:#ffd700;}
+.section-box h2.orange{color:#ff8c00;}
+.section-box h2.red{color:#ff5252;}
+.section-box h2.purple{color:#b44aff;}
+.section-box h2.green{color:#00e676;}
 
-/* ── INPUTS ── */
-.inp{
-  width:100%;background:rgba(0,0,0,.35);
-  border:1px solid rgba(255,255,255,.1);
-  color:var(--text);font-family:'Share Tech Mono',monospace;
-  font-size:12px;padding:11px 12px;border-radius:8px;outline:none;
-  transition:border-color .2s;
-}
-.inp:focus{border-color:rgba(74,158,255,.5);}
-.inp-label{font-size:9px;color:var(--muted);letter-spacing:1.5px;margin-bottom:4px;display:block;}
-.inp-group{display:flex;flex-direction:column;gap:4px;}
-select.inp option{background:#0e1628;}
-textarea.inp{min-height:80px;resize:vertical;line-height:1.6;}
+/* MAINTENANCE */
+.maint-status{border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:12px;line-height:1.6;}
+.maint-status.active-maint{background:rgba(255,59,59,.12);border:1px solid rgba(255,59,59,.4);color:#ff8080;}
+.maint-status.no-maint{background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.25);color:#00e676;}
+.maint-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+@media(max-width:500px){.maint-grid{grid-template-columns:1fr;}}
+.maint-card{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:14px;text-align:center;}
+.maint-card .label{font-size:9px;color:#7a90b8;letter-spacing:2px;margin-bottom:8px;}
+.maint-card .value{font-family:'Orbitron',sans-serif;font-size:18px;color:#ffd700;}
 
-/* ── BUTTONS ── */
-.btn{
-  background:linear-gradient(180deg,#4a9eff 0%,#1a52a8 100%);
-  border:none;border-bottom:3px solid #0e3280;
-  color:#fff;font-family:'Orbitron',sans-serif;
-  font-size:10px;font-weight:700;letter-spacing:1px;
-  padding:12px 20px;border-radius:50px;cursor:pointer;
-  transition:transform .1s,opacity .1s;width:100%;
-}
-.btn:active{transform:scale(.97);}
-.btn:hover{opacity:.9;}
-.btn.green{background:linear-gradient(180deg,#00e676 0%,#008040 100%);border-bottom-color:#004020;}
-.btn.red{background:linear-gradient(180deg,#ff5252 0%,#a81010 100%);border-bottom-color:#500000;}
-.btn.purple{background:linear-gradient(180deg,#b44aff 0%,#6010b0 100%);border-bottom-color:#300060;}
-.btn.gold{background:linear-gradient(180deg,#ffd700 0%,#b08000 100%);border-bottom-color:#604000;color:#000;}
-.btn.pink{background:linear-gradient(180deg,#ff4aaa 0%,#a81060 100%);border-bottom-color:#500030;}
-.btn.orange{background:linear-gradient(180deg,#ff8c00 0%,#b04000 100%);border-bottom-color:#502000;}
-.btn.cyan{background:linear-gradient(180deg,#00d4ff 0%,#007090 100%);border-bottom-color:#003040;}
-.btn.sm{padding:8px 14px;font-size:9px;width:auto;}
+/* INFO ITEMS */
+.info-item{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:14px;margin-bottom:10px;}
+.info-item-title{font-size:14px;color:#00d4ff;margin-bottom:8px;}
+.info-item-text{font-size:13px;color:#ddd;line-height:1.6;}
+.info-item-img{max-width:300px;border-radius:8px;margin-top:10px;border:2px solid rgba(255,255,255,.2);}
+.del-btn{font-size:9px;padding:6px 12px;border-radius:4px;border:none;cursor:pointer;background:#ff3b3b;color:#fff;margin-top:8px;}
 
-/* ── FLASH / MSG ── */
-.flash{
-  padding:10px 14px;border-radius:10px;font-size:11px;
-  min-height:36px;text-align:center;transition:all .3s;
-}
-.flash.ok{background:rgba(0,230,118,.15);color:var(--green);border:1px solid rgba(0,230,118,.3);}
-.flash.err{background:rgba(255,59,59,.15);color:var(--red);border:1px solid rgba(255,59,59,.3);}
-.flash.info{background:rgba(74,158,255,.12);color:var(--cyan);border:1px solid rgba(74,158,255,.2);}
-.flash:empty{display:none;}
+/* ADMIN PANEL */
+.admin-info-box{font-size:11px;color:#00d4ff;line-height:1.9;min-height:80px;background:rgba(10,8,18,.75);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;margin-top:8px;}
+.admin-flash{font-size:12px;text-align:center;min-height:18px;padding:8px;color:#ffd700;font-family:'Orbitron',sans-serif;}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:700px){.admin-grid{grid-template-columns:1fr;}}
 
-/* ── RESULT BOX ── */
-.result-box{
-  background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);
-  border-radius:12px;padding:14px;font-size:11px;
-  color:var(--cyan);line-height:1.9;min-height:80px;
-}
-
-/* ── INFO LIST ── */
-.info-item{
-  background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);
-  border-radius:10px;padding:14px;margin-bottom:10px;
-}
-.info-item-title{font-size:13px;color:var(--cyan);margin-bottom:6px;font-weight:bold;}
-.info-item-text{font-size:12px;color:#ddd;line-height:1.6;}
-.info-item img{max-width:100%;border-radius:8px;margin-top:10px;border:2px solid rgba(255,255,255,.15);}
-
-/* ── PLAYER LIST ── */
-.player-row{
-  background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07);
-  border-radius:8px;padding:10px 14px;margin-bottom:6px;
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:11px;
-}
-.player-row .pseudo{color:var(--gold);}
-.player-row .coins{color:var(--green);}
-.player-row .badge{
-  font-size:8px;padding:3px 8px;border-radius:20px;
-  background:rgba(255,255,255,.08);color:var(--muted);
-}
-.player-row .badge.admin{background:rgba(180,74,255,.2);color:var(--purple);}
-.player-row .badge.online{background:rgba(0,230,118,.15);color:var(--green);}
-.player-row .badge.banned{background:rgba(255,59,59,.15);color:var(--red);}
-
-/* ── LOG LIST ── */
-.log-item{
-  padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.05);
-  font-size:10px;display:flex;gap:10px;align-items:flex-start;
-}
-.log-item .log-type{color:var(--cyan);min-width:130px;flex-shrink:0;}
-.log-item .log-time{color:var(--muted);font-size:9px;margin-left:auto;flex-shrink:0;}
-
-/* ── STATS ── */
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;}
-.stat-box{
-  background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);
-  border-radius:12px;padding:14px;text-align:center;
-}
-.stat-val{font-family:'Orbitron',sans-serif;font-size:24px;color:var(--gold);}
-.stat-lbl{font-size:9px;color:var(--muted);margin-top:4px;letter-spacing:1px;}
-
-/* ── CHECKBOX ── */
-.check-label{
-  display:flex;align-items:center;gap:8px;cursor:pointer;
-  font-size:11px;color:rgba(255,255,255,.6);
-  padding:10px 12px;background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.08);border-radius:8px;
-}
-.check-label input[type=checkbox]{accent-color:var(--green);width:16px;height:16px;}
-
-/* ── SECTION TITLE ── */
-.section-title{
-  font-family:'Orbitron',sans-serif;font-size:13px;
-  color:var(--text);margin:24px 0 14px;letter-spacing:2px;
-  border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:10px;
-}
-
-/* ── RESPONSIVE ── */
-@media(max-width:600px){
-  .main{padding:12px 10px;}
-  .card{padding:14px;}
-  .nav-tab{padding:14px 10px;font-size:9px;}
-}
+/* MSG */
+.msg{padding:10px;border-radius:8px;margin-bottom:10px;font-size:11px;display:none;}
+.msg.success{background:rgba(0,230,118,.2);color:#00e676;display:block;}
+.msg.error{background:rgba(255,59,59,.2);color:#ff3b3b;display:block;}
 </style>
 </head>
 <body>
+<h1>🛡 BANDANA ADMIN</h1>
 
 <!-- ══ LOGIN ══ -->
-<div class="login-wrap" id="loginWrap">
-  <div class="login-box">
-    <h1>🛡 BANDANA FIGHTERS</h1>
-    <p>ADMIN PANEL — ACCÈS RESTREINT</p>
-    <div class="inp-group" style="margin-bottom:12px;">
-      <label class="inp-label">IDENTIFIANT</label>
-      <input class="inp" type="text" id="loginId" placeholder="kdteam" autocomplete="off">
-    </div>
-    <div class="inp-group" style="margin-bottom:16px;">
-      <label class="inp-label">MOT DE PASSE</label>
-      <input class="inp" type="password" id="loginMdp" placeholder="••••••••"
-        onkeydown="if(event.key==='Enter')doLogin()">
-    </div>
-    <button class="btn" onclick="doLogin()">🔐 SE CONNECTER</button>
-    <div class="flash" id="loginMsg" style="margin-top:12px;"></div>
+<div class="login-box" id="loginBox">
+  <div class="input-group">
+    <label>IDENTIFIANT</label>
+    <input type="text" id="loginId" placeholder="kdteam" onkeydown="if(event.key==='Enter')doLogin()">
   </div>
+  <div class="input-group">
+    <label>MOT DE PASSE</label>
+    <input type="password" id="loginMdp" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+  </div>
+  <button class="btn" onclick="doLogin()">🔐 SE CONNECTER</button>
+  <p id="loginMsg" class="msg"></p>
 </div>
 
-<!-- ══ APP ══ -->
-<div id="app" style="display:none;">
-  <nav>
-    <div class="logo">🛡 BF ADMIN</div>
-    <div class="nav-tab active" onclick="switchTab('infos')">📢 INFOS</div>
-    <div class="nav-tab" onclick="switchTab('joueurs')">👥 JOUEURS</div>
-    <div class="nav-tab" onclick="switchTab('give')">🎁 GIVE</div>
-    <div class="nav-tab" onclick="switchTab('messages')">💬 MESSAGES</div>
-    <div class="nav-tab" onclick="switchTab('maintenance')">🛠 MAINTENANCE</div>
-    <div class="nav-tab" onclick="switchTab('logs')">📋 LOGS</div>
-    <div class="nav-logout" onclick="logout()">🔓 DÉCO</div>
-  </nav>
+<!-- ══ DASHBOARD ══ -->
+<div class="dashboard" id="dashboard">
 
-  <div class="main">
+  <div class="tabs">
+    <div class="tab-btn active" onclick="switchTab('infos')">📋 INFOS</div>
+    <div class="tab-btn t-orange" onclick="switchTab('maintenance')">🔧 MAINTENANCE</div>
+    <div class="tab-btn t-red" onclick="switchTab('admin')">👑 ADMIN</div>
+  </div>
 
-    <!-- ══ ONGLET INFOS ══ -->
-    <div class="tab-pane active" id="tab-infos">
-      <div class="grid">
-        <div class="card">
-          <div class="card-title cyan">➕ NOUVELLE INFO / SONDAGE</div>
-          <div class="inp-group">
-            <label class="inp-label">TITRE</label>
-            <input class="inp" type="text" id="infoTitle" placeholder="Ex: MISE À JOUR 2.0">
-          </div>
-          <div class="inp-group">
-            <label class="inp-label">CONTENU</label>
-            <textarea class="inp" id="infoContent" placeholder="Le message complet..."></textarea>
-          </div>
-          <div class="inp-group">
-            <label class="inp-label">TYPE</label>
-            <select class="inp" id="infoType" onchange="togglePollOpts()">
-              <option value="normal">📰 Info normale</option>
-              <option value="poll">📊 Sondage</option>
-            </select>
-          </div>
-          <div class="inp-group" id="pollOptsGroup" style="display:none;">
-            <label class="inp-label">OPTIONS SONDAGE (séparées par |)</label>
-            <input class="inp" type="text" id="infoPollOptions" placeholder="Option A | Option B | Option C">
-          </div>
-          <div class="inp-group">
-            <label class="inp-label">IMAGE (optionnel)</label>
-            <input class="inp" type="file" id="infoImage" accept="image/*">
-          </div>
-          <div class="inp-group">
-            <label class="inp-label">LIEN (optionnel)</label>
-            <input class="inp" type="text" id="infoLink" placeholder="https://...">
-          </div>
-          <button class="btn green" onclick="addInfo()">✅ PUBLIER</button>
-          <div class="flash" id="addInfoMsg"></div>
-        </div>
+  <!-- ══ TAB INFOS ══ -->
+  <div class="tab-panel active" id="tab-infos">
+    <div class="section-box">
+      <h2>➕ NOUVELLE INFO</h2>
+      <div class="input-group"><label>TITRE</label><input type="text" id="infoTitle" placeholder="Ex: NOUVEAU PERSONNAGE"></div>
+      <div class="input-group"><label>CONTENU</label><input type="text" id="infoContent" placeholder="Le message..."></div>
+      <div class="input-group"><label>IMAGE (optionnel)</label><input type="file" id="infoImage" accept="image/*"></div>
+      <div class="input-group">
+        <label>TYPE</label>
+        <select id="infoType">
+          <option value="normal">Normal</option>
+          <option value="poll">Sondage</option>
+        </select>
+      </div>
+      <div class="input-group" id="pollOptionsGroup" style="display:none;">
+        <label>OPTIONS (séparées par |)</label>
+        <input type="text" id="infoPollOptions" placeholder="Option 1 | Option 2 | Option 3">
+      </div>
+      <div class="input-group"><label>LIEN (optionnel)</label><input type="text" id="infoLink" placeholder="https://..."></div>
+      <button class="btn green" onclick="addInfo()">✅ AJOUTER</button>
+      <p id="addMsg" class="msg"></p>
+    </div>
+    <div class="section-box">
+      <h2 class="gold">📋 INFOS PUBLIÉES</h2>
+      <div id="infoList"></div>
+    </div>
+  </div>
 
-        <div class="card">
-          <div class="card-title gold">📋 INFOS PUBLIÉES</div>
-          <div id="infoList"><p style="font-size:10px;color:var(--muted);">Chargement...</p></div>
-        </div>
+  <!-- ══ TAB MAINTENANCE ══ -->
+  <div class="tab-panel" id="tab-maintenance">
+    <div class="section-box">
+      <h2 class="orange">⚡ STATUT ACTUEL</h2>
+      <div id="maintStatus" class="maint-status no-maint">Chargement...</div>
+      <div class="maint-grid" id="maintInfo" style="display:none;">
+        <div class="maint-card"><div class="label">FIN PRÉVUE</div><div class="value" id="maintUntilVal">—</div></div>
+        <div class="maint-card"><div class="label">TEMPS RESTANT</div><div class="value" id="maintCountdown">—</div></div>
       </div>
     </div>
-
-    <!-- ══ ONGLET JOUEURS ══ -->
-    <div class="tab-pane" id="tab-joueurs">
-      <div class="grid">
-        <div class="card">
-          <div class="card-title cyan">🔎 RECHERCHER UN JOUEUR</div>
-          <div class="inp-group">
-            <label class="inp-label">PSEUDO / USERNAME</label>
-            <input class="inp" type="text" id="searchInput" placeholder="Nom du joueur..."
-              onkeydown="if(event.key==='Enter')lookupPlayer()">
-          </div>
-          <button class="btn cyan" onclick="lookupPlayer()">🔍 RECHERCHER</button>
-          <div class="result-box" id="playerResult">Aucun joueur chargé.</div>
-          <div class="flash" id="lookupMsg"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title gold">👥 TOUS LES JOUEURS</div>
-          <button class="btn" onclick="loadAllPlayers()" style="margin-bottom:10px;">🔄 ACTUALISER</button>
-          <div style="max-height:400px;overflow-y:auto;" id="allPlayersList">
-            <p style="font-size:10px;color:var(--muted);">Cliquez sur Actualiser.</p>
-          </div>
-        </div>
+    <div class="section-box">
+      <h2 class="orange">🔴 ACTIVER LA MAINTENANCE</h2>
+      <div class="input-group">
+        <label>DURÉE</label>
+        <select id="maintDuration">
+          <option value="5">5 minutes</option>
+          <option value="10">10 minutes</option>
+          <option value="15">15 minutes</option>
+          <option value="30">30 minutes</option>
+          <option value="60">1 heure</option>
+          <option value="120">2 heures</option>
+          <option value="9999">Indéfini (arrêt manuel)</option>
+        </select>
       </div>
+      <button class="btn orange" onclick="activateMaintenance()">🔧 ACTIVER LA MAINTENANCE</button>
+      <p id="maintActivateMsg" class="msg"></p>
     </div>
+    <div class="section-box">
+      <h2>🟢 ARRÊTER LA MAINTENANCE</h2>
+      <p style="font-size:11px;color:#7a90b8;margin-bottom:14px;">Les joueurs pourront rejouer immédiatement après l'arrêt.</p>
+      <button class="btn green" onclick="stopMaintenance()">✅ ARRÊTER LA MAINTENANCE</button>
+      <p id="maintStopMsg" class="msg"></p>
+    </div>
+  </div>
 
-    <!-- ══ ONGLET GIVE ══ -->
-    <div class="tab-pane" id="tab-give">
-      <div class="grid">
-        <div class="card">
-          <div class="card-title green">🎁 GIVE JOUEUR</div>
-          <div class="inp-group">
-            <label class="inp-label">PSEUDO / USERNAME CIBLE</label>
-            <input class="inp" type="text" id="givePseudo" placeholder="Pseudo du joueur...">
-          </div>
-          <div class="inp-group">
-            <label class="inp-label">PIÈCES À DONNER</label>
-            <input class="inp" type="number" id="giveCoins" placeholder="0" min="0">
-          </div>
-          <div class="inp-group">
-            <label class="inp-label">ARME À DONNER</label>
-            <select class="inp" id="giveWeapon">
-              <option value="">Aucune</option>
+  <!-- ══ TAB ADMIN ══ -->
+  <div class="tab-panel" id="tab-admin">
+
+    <div id="adminFlash" class="admin-flash">Panel admin prêt.</div>
+
+    <div class="admin-grid">
+
+      <!-- COLONNE GAUCHE -->
+      <div>
+        <!-- CIBLE JOUEUR -->
+        <div class="section-box">
+          <h2 class="gold">🎯 CIBLE JOUEUR</h2>
+          <div class="input-group"><label>PSEUDO / USERNAME</label><input type="text" id="adminPseudoInput" placeholder="pseudo ou username" autocomplete="off" spellcheck="false"></div>
+          <button class="btn cyan" onclick="adminLookupPlayer()">🔎 AFFICHER INFOS</button>
+          <div class="admin-info-box" id="adminPlayerInfo">Aucune cible chargée.</div>
+        </div>
+
+        <!-- GIVE JOUEUR -->
+        <div class="section-box">
+          <h2 class="green">🎁 GIVE JOUEUR</h2>
+          <div class="input-group"><label>PIÈCES À DONNER</label><input type="number" id="adminCoinsInput" placeholder="0" min="0"></div>
+          <div class="input-group">
+            <label>ARME</label>
+            <select id="adminWeaponSelect">
+              <option value="">— Aucune arme —</option>
               <option value="pistol">🔫 Pistolet</option>
               <option value="shotgun">💥 Fusil</option>
               <option value="uzi">🔥 Mitraillette</option>
@@ -332,157 +204,170 @@ textarea.inp{min-height:80px;resize:vertical;line-height:1.6;}
               <option value="laser">⚡ Laser</option>
               <option value="plasma">🔮 Plasma</option>
               <option value="ion">🧲 Canon Ion</option>
-              <option value="poison_rifle">☣️ Fusil poison</option>
+              <option value="poison_rifle">☣️ Fusil Poison</option>
             </select>
           </div>
-          <div class="inp-group">
-            <label class="inp-label">PERSONNAGE À DONNER</label>
-            <select class="inp" id="giveChar">
-              <option value="">Aucun</option>
+          <div class="input-group">
+            <label>SKIN (perso:skin)</label>
+            <select id="adminSkinSelect">
+              <option value="">— Aucun skin —</option>
+              <option value="ryder:arctic">Ryder • Arctique ❄️</option>
+              <option value="ryder:inferno">Ryder • Inferno 🔥</option>
+              <option value="ryder:dani">Ryder • Dani 🤣</option>
+              <option value="luma:sakura">Luma • Sakura 🌸</option>
+              <option value="luma:galaxy">Luma • Galaxie 🌌</option>
+              <option value="jacob:stealth">Jacob • Furtif 🖤</option>
+              <option value="jacob:neon">Jacob • Néon 💚</option>
+              <option value="wallace:golden">Wallace • Doré 🥇</option>
+              <option value="wallace:phantom">Wallace • Fantôme 👻</option>
+              <option value="mireille:fleur">Mireille • Fleur 🌼</option>
+              <option value="mireille:éclat">Mireille • Éclat ✨</option>
+              <option value="mireille:nature">Mireille • Nature 🌿</option>
+              <option value="mireille:lumière">Mireille • Lumière 💫</option>
+              <option value="mireille:cerise">Mireille • Cerise 🍒</option>
+              <option value="mireille:violette">Mireille • Violette 💜</option>
+              <option value="sally:rose">Sally • Rose 🌹</option>
+              <option value="sally:night">Sally • Nuit 🌙</option>
+              <option value="sally:candy">Sally • Bonbon 🍬</option>
+              <option value="sally:cyber">Sally • Cyber 🤖</option>
+              <option value="tessa:rose">Tessa • Rose Mystique 🌹</option>
+              <option value="tessa:glace">Tessa • Glace ❄️</option>
+              <option value="volt:thunder">Volt • Tonnerre 🌩️</option>
+              <option value="volt:lave">Volt • Lave 🌋</option>
+              <option value="nyx:spectre">Nyx • Spectre 👻</option>
+              <option value="nyx:sombre">Nyx • Sombre Absolu 🌑</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>PERSONNAGE</label>
+            <select id="adminCharacterSelect">
+              <option value="">— Aucun personnage —</option>
               <option value="ryder">Ryder</option>
               <option value="luma">Luma</option>
               <option value="jacob">Jacob</option>
               <option value="wallace">Wallace</option>
-              <option value="soigneuse">Mireille</option>
+              <option value="mireille">Mireille</option>
               <option value="sally">Sally</option>
               <option value="tessa">Tessa</option>
               <option value="volt">Volt</option>
               <option value="nyx">Nyx</option>
-              <option value="kd">☠ KD (SECRET)</option>
             </select>
           </div>
-          <div class="inp-group">
-            <label class="inp-label">SKIN À DONNER</label>
-            <select class="inp" id="giveSkin">
-              <option value="">Aucun</option>
-              <option value="ryder:arctic">Ryder — Arctique</option>
-              <option value="ryder:inferno">Ryder — Inferno</option>
-              <option value="luma:sakura">Luma — Sakura</option>
-              <option value="luma:galaxy">Luma — Galaxie</option>
-              <option value="jacob:stealth">Jacob — Furtif</option>
-              <option value="jacob:neon">Jacob — Néon</option>
-              <option value="wallace:golden">Wallace — Doré</option>
-              <option value="wallace:phantom">Wallace — Fantôme</option>
-              <option value="soigneuse:fleur">Mireille — Fleur</option>
-              <option value="soigneuse:eclat">Mireille — Éclat</option>
-              <option value="soigneuse:nature">Mireille — Nature</option>
-              <option value="soigneuse:lumiere">Mireille — Lumière</option>
-              <option value="soigneuse:cerise">Mireille — Cerise</option>
-              <option value="soigneuse:violette">Mireille — Violette</option>
-              <option value="sally:rose">Sally — Rose</option>
-              <option value="sally:night">Sally — Nuit</option>
-              <option value="sally:candy">Sally — Bonbon</option>
-              <option value="sally:cyber">Sally — Cyber</option>
-              <option value="tessa:rose">Tessa — Rose Mystique</option>
-              <option value="tessa:glace">Tessa — Glace</option>
-              <option value="volt:thunder">Volt — Tonnerre</option>
-              <option value="volt:lave">Volt — Lave</option>
-              <option value="nyx:spectre">Nyx — Spectre</option>
-              <option value="nyx:sombre">Nyx — Sombre Absolu</option>
+          <button class="btn green" onclick="adminGiveToPlayer()">🎁 GIVE JOUEUR</button>
+          <button class="btn" style="background:linear-gradient(180deg,#cc0000,#550000);margin-top:8px;" onclick="adminGiveKD()">☠ GIVE KD (SECRET)</button>
+        </div>
+
+        <!-- MESSAGE JOUEUR -->
+        <div class="section-box">
+          <h2 class="purple">📢 MESSAGE CIBLÉ</h2>
+          <div class="input-group">
+            <label>MESSAGE</label>
+            <textarea id="adminTargetMessage" placeholder="Message pour le joueur ciblé..."></textarea>
+          </div>
+          <button class="btn pink" onclick="adminSendTargetAnnouncement()">📢 ENVOYER AU JOUEUR</button>
+        </div>
+      </div>
+
+      <!-- COLONNE DROITE -->
+      <div>
+        <!-- GLOBAL / BOUTIQUE / MAINTENANCE -->
+        <div class="section-box">
+          <h2 class="orange">📡 GLOBAL / BOUTIQUE / MAINTENANCE</h2>
+          <div class="input-group">
+            <label>MESSAGE GLOBAL</label>
+            <textarea id="adminGlobalMessage" placeholder="Annonce à tous les joueurs..."></textarea>
+          </div>
+          <div class="input-group">
+            <label>ITEM BOUTIQUE À AJOUTER</label>
+            <select id="adminShopItemSelect">
+              <option value="">— Choisir un item —</option>
+              <optgroup label="🧑 Personnages">
+                <option value="character:luma">Luma</option>
+                <option value="character:jacob">Jacob</option>
+                <option value="character:wallace">Wallace</option>
+                <option value="character:mireille">Mireille</option>
+                <option value="character:sally">Sally</option>
+                <option value="character:tessa">Tessa</option>
+                <option value="character:volt">Volt</option>
+                <option value="character:nyx">Nyx</option>
+              </optgroup>
+              <optgroup label="🔫 Armes">
+                <option value="weapon:shotgun">Fusil 💥</option>
+                <option value="weapon:uzi">Mitraillette 🔥</option>
+                <option value="weapon:sniper">Sniper 🎯</option>
+                <option value="weapon:rocket">Roquette 🚀</option>
+                <option value="weapon:laser">Laser ⚡</option>
+                <option value="weapon:plasma">Plasma 🔮</option>
+                <option value="weapon:ion">Canon Ion 🧲</option>
+              </optgroup>
+              <optgroup label="🎨 Skins">
+                <option value="skin:ryder:arctic">Ryder • Arctique</option>
+                <option value="skin:ryder:inferno">Ryder • Inferno</option>
+                <option value="skin:luma:sakura">Luma • Sakura</option>
+                <option value="skin:luma:galaxy">Luma • Galaxie</option>
+                <option value="skin:jacob:stealth">Jacob • Furtif</option>
+                <option value="skin:jacob:neon">Jacob • Néon</option>
+                <option value="skin:wallace:golden">Wallace • Doré</option>
+                <option value="skin:wallace:phantom">Wallace • Fantôme</option>
+                <option value="skin:mireille:fleur">Mireille • Fleur</option>
+                <option value="skin:mireille:éclat">Mireille • Éclat</option>
+                <option value="skin:mireille:nature">Mireille • Nature</option>
+                <option value="skin:mireille:lumière">Mireille • Lumière</option>
+                <option value="skin:mireille:cerise">Mireille • Cerise</option>
+                <option value="skin:mireille:violette">Mireille • Violette</option>
+                <option value="skin:sally:rose">Sally • Rose</option>
+                <option value="skin:sally:night">Sally • Nuit</option>
+                <option value="skin:sally:candy">Sally • Bonbon</option>
+                <option value="skin:sally:cyber">Sally • Cyber</option>
+                <option value="skin:tessa:rose">Tessa • Rose Mystique</option>
+                <option value="skin:tessa:glace">Tessa • Glace</option>
+                <option value="skin:volt:thunder">Volt • Tonnerre</option>
+                <option value="skin:volt:lave">Volt • Lave</option>
+                <option value="skin:nyx:spectre">Nyx • Spectre</option>
+                <option value="skin:nyx:sombre">Nyx • Sombre Absolu</option>
+              </optgroup>
             </select>
           </div>
-          <button class="btn green" onclick="giveToPlayer()">🎁 GIVE</button>
-          <div class="flash" id="giveMsg"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title red">🛡 MODÉRATION</div>
-          <div class="inp-group">
-            <label class="inp-label">PSEUDO / USERNAME À BANNIR</label>
-            <input class="inp" type="text" id="banInput" placeholder="Pseudo...">
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px;color:#aaa;flex:1;">
+              <input type="checkbox" id="adminShopFree" onchange="toggleAdminShopPrice()"> GRATUIT 🎁
+            </label>
+            <input type="number" id="adminShopPrice" placeholder="Prix pièces" min="0" style="flex:2;background:rgba(0,20,10,.9);border:1px solid rgba(0,230,118,.3);color:#00ff41;font-family:'Share Tech Mono',monospace;font-size:12px;padding:10px;border-radius:4px;outline:none;">
           </div>
-          <button class="btn red" onclick="banPlayer()">⛔ BANNIR LE JOUEUR</button>
-          <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);">
-            <div class="card-title purple" style="margin-bottom:10px;">👑 DONNER ADMIN</div>
-            <div class="inp-group">
-              <label class="inp-label">PSEUDO / USERNAME</label>
-              <input class="inp" type="text" id="grantAdminInput" placeholder="Pseudo...">
-            </div>
-            <button class="btn purple" onclick="grantAdmin()">👑 GIVE ADMIN</button>
-          </div>
-          <div class="flash" id="modMsg"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══ ONGLET MESSAGES ══ -->
-    <div class="tab-pane" id="tab-messages">
-      <div class="grid">
-        <div class="card">
-          <div class="card-title cyan">🌍 MESSAGE GLOBAL</div>
-          <p style="font-size:10px;color:var(--muted);margin-bottom:10px;">S'affiche à tous les joueurs connectés dans le jeu.</p>
-          <div class="inp-group">
-            <label class="inp-label">MESSAGE</label>
-            <textarea class="inp" id="globalMsg" placeholder="Votre annonce globale..."></textarea>
-          </div>
-          <button class="btn cyan" onclick="sendGlobalMsg()">🌍 ENVOYER À TOUS</button>
-          <div class="flash" id="globalMsgFlash"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title pink">📢 MESSAGE CIBLÉ</div>
-          <p style="font-size:10px;color:var(--muted);margin-bottom:10px;">S'affiche uniquement au joueur ciblé.</p>
-          <div class="inp-group">
-            <label class="inp-label">PSEUDO / USERNAME CIBLE</label>
-            <input class="inp" type="text" id="targetMsgPseudo" placeholder="Pseudo du joueur...">
-          </div>
-          <div class="inp-group">
-            <label class="inp-label">MESSAGE</label>
-            <textarea class="inp" id="targetMsg" placeholder="Votre message privé..."></textarea>
-          </div>
-          <button class="btn pink" onclick="sendTargetMsg()">📢 ENVOYER AU JOUEUR</button>
-          <div class="flash" id="targetMsgFlash"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══ ONGLET MAINTENANCE ══ -->
-    <div class="tab-pane" id="tab-maintenance">
-      <div class="grid">
-        <div class="card">
-          <div class="card-title orange">🛠 LANCER MAINTENANCE</div>
-          <p style="font-size:10px;color:var(--muted);margin-bottom:12px;">Bloque l'accès au jeu pour tous les joueurs non-admin pendant la durée choisie.</p>
-          <div class="inp-group">
-            <label class="inp-label">DURÉE</label>
-            <select class="inp" id="maintDuration">
+          <div class="input-group" style="margin-top:12px;">
+            <label>DURÉE MAINTENANCE</label>
+            <select id="adminMaintenanceSelect">
               <option value="5">5 minutes</option>
               <option value="15">15 minutes</option>
               <option value="30">30 minutes</option>
               <option value="60">1 heure</option>
               <option value="120">2 heures</option>
-              <option value="480">8 heures</option>
             </select>
           </div>
-          <button class="btn orange" onclick="setMaintenance()">🛠 ACTIVER MAINTENANCE</button>
-          <div style="margin-top:12px;">
-            <button class="btn green" onclick="stopMaintenance()">✅ ARRÊTER MAINTENANCE</button>
-          </div>
-          <div class="flash" id="maintFlash"></div>
+          <button class="btn cyan" onclick="adminSendGlobalMessage()">🌍 MESSAGE GLOBAL</button>
+          <button class="btn gold" onclick="adminRefreshShop()">🔄 ACTUALISER BOUTIQUE</button>
+          <button class="btn orange" onclick="adminAddSelectedShopItem()">➕ AJOUTER À LA BOUTIQUE</button>
+          <button class="btn red" onclick="adminSetMaintenance()">🛠 LANCER MAINTENANCE</button>
+          <button class="btn cyan" id="adminStopMaintenanceBtn" style="display:none;" onclick="adminStopMaintenance()">✅ ARRÊTER LA MAINTENANCE</button>
+          <div class="admin-info-box" id="adminSystemInfo">Aucune action système récente.</div>
         </div>
 
-        <div class="card">
-          <div class="card-title gold">📊 STATUT ACTUEL</div>
-          <div class="result-box" id="maintStatus">Chargement...</div>
-          <button class="btn" onclick="checkMaintStatus()" style="margin-top:4px;">🔄 VÉRIFIER</button>
+        <!-- MODÉRATION -->
+        <div class="section-box">
+          <h2 class="red">⚠️ MODÉRATION</h2>
+          <div class="input-group"><label>PSEUDO / USERNAME À BANNIR</label><input type="text" id="adminBanPseudoInput" placeholder="pseudo ou username" autocomplete="off" spellcheck="false"></div>
+          <div class="input-group"><label>PSEUDO / USERNAME GIVE ADMIN</label><input type="text" id="adminGrantAdminInput" placeholder="pseudo ou username" autocomplete="off" spellcheck="false"></div>
+          <button class="btn dark-red" onclick="adminBanPlayer()">⛔ BAN JOUEUR</button>
+          <button class="btn purple" onclick="adminGrantAdministrator()">👑 GIVE ADMINISTRATOR</button>
+          <div class="admin-info-box" id="adminModerationInfo">Aucune action de modération.</div>
         </div>
       </div>
-    </div>
 
-    <!-- ══ ONGLET LOGS ══ -->
-    <div class="tab-pane" id="tab-logs">
-      <div class="card" style="max-width:100%;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <div class="card-title gold" style="margin:0;">📋 ÉVÉNEMENTS ADMIN</div>
-          <button class="btn sm" onclick="loadLogs()">🔄 ACTUALISER</button>
-        </div>
-        <div id="logsList" style="max-height:600px;overflow-y:auto;border:1px solid rgba(255,255,255,.07);border-radius:10px;">
-          <p style="font-size:10px;color:var(--muted);padding:16px;">Cliquez sur Actualiser.</p>
-        </div>
-      </div>
-    </div>
+    </div><!-- /admin-grid -->
+  </div><!-- /tab-admin -->
 
-  </div><!-- /main -->
-</div><!-- /app -->
+  <button class="btn red" onclick="logout()" style="margin-top:16px;max-width:200px;">🔓 DÉCONNEXION</button>
+</div><!-- /dashboard -->
 
 <script>
 const API_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2aWV1ZHJlYnNrdHR3Z3FxcmtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwNDkyMDQsImV4cCI6MjA5MDYyNTIwNH0.zY0_WneTfvr2rylQdBkzCZJ1bNiOCYSjl20kXt4r9Bw';
@@ -490,112 +375,191 @@ const API_URL = 'https://xvieudrebskttwgqqrkf.supabase.co';
 const ADMIN_ID = 'kdteam';
 const ADMIN_MDP = 'keliane95300';
 
-var _sb = null;
-var _targetPlayer = null;
+var sb;
+var _countdownTimer = null;
+var _maintPollInterval = null;
+var _maintChannel = null;
+var ADMIN_PANEL_STATE = { targetPlayer: null };
 
-/* ══ LOGIN ══ */
+// ══════════════════════════════════
+// LOGIN
+// ══════════════════════════════════
 function doLogin(){
   var id = document.getElementById('loginId').value.trim();
   var mdp = document.getElementById('loginMdp').value.trim();
   if(id === ADMIN_ID && mdp === ADMIN_MDP){
-    _sb = window.supabase.createClient(API_URL, API_KEY);
-    document.getElementById('loginWrap').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
+    sb = window.supabase.createClient(API_URL, API_KEY);
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('dashboard').classList.add('active');
     loadInfos();
-    checkMaintStatus();
+    loadMaintenanceStatus();
+    startMaintenanceAutoRefresh();
+    setAdminFlash('Panel admin prêt. ✅', '#00e676');
   } else {
-    flash('loginMsg','err','❌ Identifiant ou mot de passe incorrect');
+    showMsg('loginMsg', 'error', 'Identifiant ou mot de passe incorrect');
   }
 }
-document.getElementById('loginMdp').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
 
-function logout(){ location.reload(); }
-
-/* ══ NAV ══ */
+// ══════════════════════════════════
+// TABS
+// ══════════════════════════════════
 function switchTab(name){
-  document.querySelectorAll('.nav-tab').forEach((t,i)=>{
-    const tabs=['infos','joueurs','give','messages','maintenance','logs'];
-    t.classList.toggle('active', tabs[i]===name);
-  });
-  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
-  document.getElementById('tab-'+name).classList.add('active');
-  if(name==='logs') loadLogs();
-  if(name==='joueurs') loadAllPlayers();
-  if(name==='maintenance') checkMaintStatus();
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  if(name === 'infos'){ btns[0].classList.add('active'); }
+  else if(name === 'maintenance'){ btns[1].classList.add('active'); loadMaintenanceStatus(); }
+  else if(name === 'admin'){ btns[2].classList.add('active'); }
 }
 
-/* ══ FLASH HELPER ══ */
-function flash(id, type, msg, duration=4000){
+// ══════════════════════════════════
+// MSG / FLASH
+// ══════════════════════════════════
+function showMsg(id, type, text){
+  var el = document.getElementById(id);
+  el.className = 'msg ' + type;
+  el.textContent = text;
+  el.style.display = 'block';
+  setTimeout(function(){ el.style.display = 'none'; }, 5000);
+}
+function setAdminFlash(msg, color){
+  var el = document.getElementById('adminFlash');
+  if(!el) return;
+  el.textContent = msg;
+  el.style.color = color || '#ffd700';
+}
+function setAdminInfo(id, html, color){
   var el = document.getElementById(id);
   if(!el) return;
-  el.className = 'flash '+type;
-  el.textContent = msg;
-  if(duration > 0) setTimeout(()=>{ el.textContent=''; el.className='flash'; }, duration);
+  el.innerHTML = html;
+  if(color) el.style.color = color;
 }
 
-/* ══ SUPABASE HELPERS ══ */
-async function sbGetPlayer(raw){
-  if(!raw) return null;
-  raw = raw.trim();
-  // Try by username
-  var r = await _sb.from('players').select('*').eq('username', raw.toLowerCase()).limit(1);
-  if(r.data && r.data.length > 0) return r.data[0];
-  // Try by pseudo
-  r = await _sb.from('players').select('*').eq('pseudo', raw.toUpperCase()).limit(1);
-  if(r.data && r.data.length > 0) return r.data[0];
-  // Try by pseudo case-insensitive
-  r = await _sb.from('players').select('*').ilike('pseudo', raw).limit(1);
-  if(r.data && r.data.length > 0) return r.data[0];
-  return null;
-}
-
-async function sbUpdatePlayer(username, updates){
-  var r = await _sb.from('players').update(updates).eq('username', username).select();
-  if(r.error) throw r.error;
-  return r.data && r.data[0];
-}
-
-async function logEvent(type, payload){
+// ══════════════════════════════════
+// MAINTENANCE
+// ══════════════════════════════════
+async function loadMaintenanceStatus(){
+  var statusEl = document.getElementById('maintStatus');
+  var infoEl = document.getElementById('maintInfo');
+  statusEl.textContent = 'Vérification en cours...';
   try{
-    await _sb.from('admin_events').insert({
-      type, actor_username: ADMIN_ID,
-      payload: payload,
-      created_at: Date.now()
-    });
-  }catch(e){}
+    var result = await sb.from('admin_events')
+      .select('type,payload,created_at')
+      .in('type', ['maintenance_set','maintenance_stop'])
+      .order('created_at', { ascending: false })
+      .limit(1);
+    if(result.error) throw result.error;
+    if(!result.data || result.data.length === 0){ _showNoMaintenance(statusEl, infoEl); return; }
+    var last = result.data[0];
+    if(last.type === 'maintenance_stop'){ _showNoMaintenance(statusEl, infoEl); return; }
+    var payload = last.payload;
+    if(typeof payload === 'string') payload = JSON.parse(payload);
+    var until = payload && payload.until ? payload.until : 0;
+    if(!until || Date.now() > until){ _showNoMaintenance(statusEl, infoEl); return; }
+    statusEl.className = 'maint-status active-maint';
+    statusEl.textContent = '🔴 MAINTENANCE EN COURS — les joueurs voient l\'écran de maintenance';
+    infoEl.style.display = 'grid';
+    var d = new Date(until);
+    document.getElementById('maintUntilVal').textContent = d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+    _startCountdown(until);
+    var stopBtn = document.getElementById('adminStopMaintenanceBtn');
+    if(stopBtn) stopBtn.style.display = 'block';
+  }catch(e){
+    statusEl.className = 'maint-status active-maint';
+    statusEl.textContent = 'Erreur: ' + (e.message || e);
+  }
 }
 
-/* ════════════════════
-   ONGLET INFOS
-════════════════════ */
-function togglePollOpts(){
-  document.getElementById('pollOptsGroup').style.display =
-    document.getElementById('infoType').value === 'poll' ? 'block' : 'none';
+function _showNoMaintenance(statusEl, infoEl){
+  if(_countdownTimer){ clearInterval(_countdownTimer); _countdownTimer = null; }
+  statusEl.className = 'maint-status no-maint';
+  statusEl.textContent = '🟢 Aucune maintenance active — le jeu est accessible normalement';
+  infoEl.style.display = 'none';
+  document.getElementById('maintCountdown').textContent = '—';
+  document.getElementById('maintUntilVal').textContent = '—';
+  var stopBtn = document.getElementById('adminStopMaintenanceBtn');
+  if(stopBtn) stopBtn.style.display = 'none';
 }
+
+function _startCountdown(until){
+  if(_countdownTimer) clearInterval(_countdownTimer);
+  function tick(){
+    var rem = Math.max(0, until - Date.now());
+    var sec = Math.ceil(rem / 1000);
+    if(sec <= 0){
+      document.getElementById('maintCountdown').textContent = 'Terminé';
+      clearInterval(_countdownTimer); _countdownTimer = null;
+      setTimeout(loadMaintenanceStatus, 1000);
+      return;
+    }
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    var txt = '';
+    if(h > 0) txt += h + 'h ';
+    txt += String(m).padStart(2,'0') + 'min ' + String(s).padStart(2,'0') + 's';
+    document.getElementById('maintCountdown').textContent = txt;
+  }
+  tick();
+  _countdownTimer = setInterval(tick, 1000);
+}
+
+async function activateMaintenance(){
+  var minutes = parseInt(document.getElementById('maintDuration').value, 10) || 5;
+  var until = Date.now() + minutes * 60 * 1000;
+  try{
+    var result = await sb.from('admin_events').insert({ type:'maintenance_set', actor_username:ADMIN_ID, payload:{ minutes, until } });
+    if(result.error) throw result.error;
+    showMsg('maintActivateMsg', 'success', '✅ Maintenance activée !');
+    loadMaintenanceStatus();
+  }catch(e){ showMsg('maintActivateMsg', 'error', 'Erreur: ' + (e.message || e)); }
+}
+
+async function stopMaintenance(){
+  try{
+    var result = await sb.from('admin_events').insert({ type:'maintenance_stop', actor_username:ADMIN_ID, payload:{ stopped_at:Date.now() } });
+    if(result.error) throw result.error;
+    showMsg('maintStopMsg', 'success', '✅ Maintenance arrêtée !');
+    loadMaintenanceStatus();
+  }catch(e){ showMsg('maintStopMsg', 'error', 'Erreur: ' + (e.message || e)); }
+}
+
+function startMaintenanceAutoRefresh(){
+  if(_maintPollInterval) clearInterval(_maintPollInterval);
+  _maintPollInterval = setInterval(loadMaintenanceStatus, 5000);
+  if(_maintChannel) sb.removeChannel(_maintChannel);
+  _maintChannel = sb.channel('admin_events_rt')
+    .on('postgres_changes', { event:'INSERT', schema:'public', table:'admin_events' }, function(payload){
+      var t = payload.new && payload.new.type;
+      if(t === 'maintenance_set' || t === 'maintenance_stop') loadMaintenanceStatus();
+    }).subscribe();
+}
+
+// ══════════════════════════════════
+// INFOS
+// ══════════════════════════════════
+document.getElementById('infoType').addEventListener('change', function(){
+  document.getElementById('pollOptionsGroup').style.display = this.value === 'poll' ? 'block' : 'none';
+});
 
 async function loadInfos(){
   var listEl = document.getElementById('infoList');
-  listEl.innerHTML = '<p style="font-size:10px;color:var(--muted);">Chargement...</p>';
+  listEl.innerHTML = '<p style="font-size:10px;color:#7a90b8;">Chargement...</p>';
   try{
-    var r = await _sb.from('game_info').select('*').order('created_at',{ascending:false});
-    if(r.error) throw r.error;
-    if(!r.data || r.data.length === 0){
-      listEl.innerHTML = '<p style="font-size:10px;color:var(--muted);">Aucune info publiée.</p>';
-      return;
-    }
-    listEl.innerHTML = r.data.map(info => `
-      <div class="info-item">
-        <div class="info-item-title">${info.title || '📰 INFO'} ${info.is_poll ? '<span style="color:var(--gold);font-size:9px;">● SONDAGE</span>' : ''}</div>
-        <div class="info-item-text">${info.content || ''}</div>
-        ${info.poll_options ? `<div style="font-size:10px;color:var(--cyan);margin-top:6px;">Options: ${info.poll_options}</div>` : ''}
-        ${info.image_url ? `<img src="${info.image_url}" style="max-width:200px;margin-top:8px;border-radius:6px;">` : ''}
-        ${info.link ? `<div style="font-size:10px;color:var(--gold);margin-top:6px;">🔗 ${info.link}</div>` : ''}
-        <button onclick="deleteInfo('${info.id}')" style="margin-top:10px;padding:6px 14px;background:#ff3b3b;border:none;color:#fff;border-radius:6px;cursor:pointer;font-size:10px;">🗑 SUPPRIMER</button>
-      </div>
-    `).join('');
-  }catch(e){
-    listEl.innerHTML = `<p style="font-size:10px;color:var(--red);">Erreur: ${e.message}</p>`;
-  }
+    var result = await sb.from('game_info').select('*').order('created_at', { ascending: false });
+    if(result.error) throw result.error;
+    if(!result.data || result.data.length === 0){ listEl.innerHTML = '<p style="font-size:10px;color:#7a90b8;">Aucune info publiée.</p>'; return; }
+    var html = '';
+    result.data.forEach(function(info){
+      html += '<div class="info-item">';
+      html += '<div class="info-item-title">' + (info.title || 'INFO') + '</div>';
+      html += '<div class="info-item-text">' + info.content + '</div>';
+      if(info.image_url) html += '<img src="' + info.image_url + '" class="info-item-img">';
+      if(info.link) html += '<div style="font-size:11px;color:#ffd700;margin-top:8px;">🔗 ' + info.link + '</div>';
+      html += '<button class="del-btn" onclick="deleteInfo(\'' + info.id + '\')">🗑 SUPPRIMER</button>';
+      html += '</div>';
+    });
+    listEl.innerHTML = html;
+  }catch(e){ listEl.innerHTML = '<p style="font-size:10px;color:#ff3b3b;">Erreur: ' + e.message + '</p>'; }
 }
 
 async function addInfo(){
@@ -603,314 +567,319 @@ async function addInfo(){
   var content = document.getElementById('infoContent').value.trim();
   var link = document.getElementById('infoLink').value.trim();
   var imageFile = document.getElementById('infoImage').files[0];
-  var type = document.getElementById('infoType').value;
-  var pollOpts = document.getElementById('infoPollOptions').value.trim();
-
-  if(!content){ flash('addInfoMsg','err','❌ Le contenu est requis'); return; }
-
+  var infoType = document.getElementById('infoType').value;
+  var pollOptions = document.getElementById('infoPollOptions').value.trim();
+  if(!content){ showMsg('addMsg', 'error', 'Le contenu est requis'); return; }
   try{
     var imageUrl = null;
     if(imageFile){
-      var fname = Date.now() + '_' + imageFile.name;
-      var up = await _sb.storage.from('game-images').upload(fname, imageFile);
+      var fileName = Date.now() + '_' + imageFile.name;
+      var up = await sb.storage.from('game-images').upload(fileName, imageFile);
       if(up.error) throw up.error;
-      imageUrl = _sb.storage.from('game-images').getPublicUrl(fname).data.publicUrl;
+      imageUrl = sb.storage.from('game-images').getPublicUrl(fileName).data.publicUrl;
     }
-    var r = await _sb.from('game_info').insert([{
-      title: title || null, content,
-      link: link || null, image_url: imageUrl,
-      is_poll: type === 'poll' ? true : null,
-      poll_options: type === 'poll' && pollOpts ? pollOpts : null
+    var result = await sb.from('game_info').insert([{
+      title: title || null, content, link: link || null, image_url: imageUrl,
+      is_poll: infoType === 'poll' ? true : null,
+      poll_options: infoType === 'poll' && pollOptions ? pollOptions : null
     }]);
-    if(r.error) throw r.error;
-    flash('addInfoMsg','ok','✅ Info publiée avec succès !');
-    ['infoTitle','infoContent','infoLink','infoPollOptions'].forEach(id=>document.getElementById(id).value='');
-    document.getElementById('infoImage').value='';
-    document.getElementById('infoType').value='normal';
-    togglePollOpts();
+    if(result.error) throw result.error;
+    showMsg('addMsg', 'success', 'Info ajoutée !');
+    ['infoTitle','infoContent','infoLink','infoPollOptions'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('infoImage').value = '';
+    document.getElementById('infoType').value = 'normal';
+    document.getElementById('pollOptionsGroup').style.display = 'none';
     loadInfos();
-  }catch(e){ flash('addInfoMsg','err','❌ Erreur: '+e.message); }
+  }catch(e){ showMsg('addMsg', 'error', 'Erreur: ' + e.message); }
 }
 
 async function deleteInfo(id){
   if(!confirm('Supprimer cette info ?')) return;
   try{
-    var r = await _sb.from('game_info').delete().eq('id', id);
-    if(r.error) throw r.error;
+    var result = await sb.from('game_info').delete().eq('id', id);
+    if(result.error) throw result.error;
     loadInfos();
-  }catch(e){ alert('Erreur: '+e.message); }
+  }catch(e){ alert('Erreur: ' + e.message); }
 }
 
-/* ════════════════════
-   ONGLET JOUEURS
-════════════════════ */
-async function lookupPlayer(){
-  var raw = document.getElementById('searchInput').value.trim();
-  if(!raw){ flash('lookupMsg','err','❌ Entrez un pseudo ou username'); return; }
-  flash('lookupMsg','info','Recherche...',0);
-  try{
-    var p = await sbGetPlayer(raw);
-    if(!p){ flash('lookupMsg','err','❌ Joueur introuvable'); document.getElementById('playerResult').innerHTML='Joueur introuvable.'; return; }
-    _targetPlayer = p;
-    var ownedChars = Array.isArray(p.owned_chars) ? p.owned_chars : (typeof p.owned_chars==='string' ? JSON.parse(p.owned_chars||'[]') : []);
-    var ownedWeapons = Array.isArray(p.owned_weapons) ? p.owned_weapons : (typeof p.owned_weapons==='string' ? JSON.parse(p.owned_weapons||'[]') : []);
-    document.getElementById('playerResult').innerHTML =
-      `<span style="color:var(--gold)">Pseudo:</span> ${p.pseudo||'-'}<br>` +
-      `<span style="color:var(--cyan)">Username:</span> ${p.username||'-'}<br>` +
-      `<span style="color:var(--green)">Pièces:</span> ${p.coins||0}<br>` +
-      `<span style="color:var(--muted)">Score:</span> ${p.high_score||0}<br>` +
-      `<span style="color:var(--muted)">Persos:</span> ${ownedChars.join(', ')||'-'}<br>` +
-      `<span style="color:var(--muted)">Armes:</span> ${ownedWeapons.join(', ')||'-'}<br>` +
-      `<span style="color:${p.is_admin?'var(--purple)':'var(--muted)'}">Admin:</span> ${p.is_admin?'✅ OUI':'❌ NON'}<br>` +
-      `<span style="color:${p.online?'var(--green)':'var(--muted)'}">En ligne:</span> ${p.online?'🟢 OUI':'⚫ NON'}<br>` +
-      `<span style="color:${p.banned?'var(--red)':'var(--muted)'}">Banni:</span> ${p.banned?'🚫 OUI':'✅ NON'}`;
-    // Pré-remplir le pseudo dans les autres onglets
-    document.getElementById('givePseudo').value = p.username || p.pseudo;
-    document.getElementById('banInput').value = p.username || p.pseudo;
-    document.getElementById('targetMsgPseudo').value = p.username || p.pseudo;
-    flash('lookupMsg','ok','✅ Joueur trouvé !');
-  }catch(e){ flash('lookupMsg','err','❌ Erreur: '+e.message); }
-}
-
-async function loadAllPlayers(){
-  var el = document.getElementById('allPlayersList');
-  el.innerHTML = '<p style="font-size:10px;color:var(--muted);padding:10px;">Chargement...</p>';
-  try{
-    var r = await _sb.from('players').select('pseudo,username,coins,high_score,online,is_admin,banned').order('coins',{ascending:false}).limit(50);
-    if(r.error) throw r.error;
-    if(!r.data||r.data.length===0){ el.innerHTML='<p style="font-size:10px;color:var(--muted);padding:10px;">Aucun joueur.</p>'; return; }
-    el.innerHTML = r.data.map(p=>`
-      <div class="player-row">
-        <div>
-          <span class="pseudo">${p.pseudo||p.username||'?'}</span>
-          <span style="font-size:9px;color:var(--muted);margin-left:8px;">${p.username||''}</span>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <span class="coins">💰 ${p.coins||0}</span>
-          ${p.online?'<span class="badge online">EN LIGNE</span>':''}
-          ${p.is_admin?'<span class="badge admin">ADMIN</span>':''}
-          ${p.banned?'<span class="badge banned">BANNI</span>':''}
-        </div>
-      </div>
-    `).join('');
-  }catch(e){ el.innerHTML=`<p style="font-size:10px;color:var(--red);padding:10px;">Erreur: ${e.message}</p>`; }
-}
-
-/* ════════════════════
-   ONGLET GIVE
-════════════════════ */
-async function giveToPlayer(){
-  var raw = document.getElementById('givePseudo').value.trim();
-  var coins = parseInt(document.getElementById('giveCoins').value||'0',10)||0;
-  var weapon = document.getElementById('giveWeapon').value;
-  var char = document.getElementById('giveChar').value;
-  var skin = document.getElementById('giveSkin').value;
-
-  if(!raw){ flash('giveMsg','err','❌ Entrez un pseudo'); return; }
-  flash('giveMsg','info','Recherche du joueur...',0);
-
-  try{
-    var p = await sbGetPlayer(raw);
-    if(!p){ flash('giveMsg','err','❌ Joueur introuvable'); return; }
-
-    var updates = {};
-
-    if(coins > 0) updates.coins = (p.coins||0) + coins;
-
-    if(weapon){
-      var ow = Array.isArray(p.owned_weapons)?[...p.owned_weapons]:['pistol'];
-      if(!ow.includes(weapon)) ow.push(weapon);
-      updates.owned_weapons = ow;
-    }
-
-    if(char){
-      var oc = Array.isArray(p.owned_chars)?[...p.owned_chars]:['ryder'];
-      if(!oc.includes(char)) oc.push(char);
-      updates.owned_chars = oc;
-    }
-
-    if(skin){
-      var parts = skin.split(':');
-      var skinChar = parts[0], skinId = parts[1];
-      var os = {};
-      if(p.owned_skins){
-        try{ os = typeof p.owned_skins==='string' ? JSON.parse(p.owned_skins) : {...p.owned_skins}; }catch(e){ os={}; }
-      }
-      var list = Array.isArray(os[skinChar]) ? [...os[skinChar]] : [];
-      if(!list.includes(skinId)) list.push(skinId);
-      os[skinChar] = list;
-      updates.owned_skins = os;
-    }
-
-    if(Object.keys(updates).length === 0){ flash('giveMsg','err','❌ Rien à donner, choisissez au moins un item'); return; }
-
-    await sbUpdatePlayer(p.username, updates);
-    await logEvent('give_player', {target:p.username, coins, weapon, char, skin});
-    flash('giveMsg','ok',`✅ Give effectué pour ${p.pseudo||p.username} !`);
-    document.getElementById('giveCoins').value='';
-    document.getElementById('giveWeapon').value='';
-    document.getElementById('giveChar').value='';
-    document.getElementById('giveSkin').value='';
-  }catch(e){ flash('giveMsg','err','❌ Erreur: '+e.message); }
-}
-
-async function banPlayer(){
-  var raw = document.getElementById('banInput').value.trim();
-  if(!raw){ flash('modMsg','err','❌ Entrez un pseudo'); return; }
-  if(!confirm('Bannir "'+raw+'" ?')) return;
-  try{
-    var p = await sbGetPlayer(raw);
-    if(!p){ flash('modMsg','err','❌ Joueur introuvable'); return; }
-    await sbUpdatePlayer(p.username, {banned:true, online:false});
-    await logEvent('ban_player', {target:p.username});
-    flash('modMsg','ok',`✅ ${p.pseudo||p.username} banni !`);
-  }catch(e){ flash('modMsg','err','❌ Erreur: '+e.message); }
-}
-
-async function grantAdmin(){
-  var raw = document.getElementById('grantAdminInput').value.trim();
-  if(!raw){ flash('modMsg','err','❌ Entrez un pseudo'); return; }
-  if(!confirm('Donner les droits admin à "'+raw+'" ?')) return;
-  try{
-    var p = await sbGetPlayer(raw);
-    if(!p){ flash('modMsg','err','❌ Joueur introuvable'); return; }
-    await sbUpdatePlayer(p.username, {is_admin:true});
-    await logEvent('grant_admin', {target:p.username});
-    flash('modMsg','ok',`✅ Admin donné à ${p.pseudo||p.username} !`);
-  }catch(e){ flash('modMsg','err','❌ Erreur: '+e.message); }
-}
-
-/* ════════════════════
-   ONGLET MESSAGES
-════════════════════ */
-async function sendGlobalMsg(){
-  var msg = document.getElementById('globalMsg').value.trim();
-  if(!msg){ flash('globalMsgFlash','err','❌ Écrivez un message'); return; }
-  try{
-    var r = await _sb.from('admin_announcements').insert({
-      scope:'global', target_username:null,
-      message:msg, actor_username:ADMIN_ID
-    });
-    if(r.error) throw r.error;
-    await logEvent('global_announcement', {message:msg});
-    flash('globalMsgFlash','ok','✅ Message global envoyé !');
-    document.getElementById('globalMsg').value='';
-  }catch(e){ flash('globalMsgFlash','err','❌ Erreur: '+e.message); }
-}
-
-async function sendTargetMsg(){
-  var raw = document.getElementById('targetMsgPseudo').value.trim();
-  var msg = document.getElementById('targetMsg').value.trim();
-  if(!raw||!msg){ flash('targetMsgFlash','err','❌ Remplissez tous les champs'); return; }
-  try{
-    var p = await sbGetPlayer(raw);
-    if(!p){ flash('targetMsgFlash','err','❌ Joueur introuvable'); return; }
-    var r = await _sb.from('admin_announcements').insert({
-      scope:'player', target_username:p.username,
-      message:msg, actor_username:ADMIN_ID
-    });
-    if(r.error) throw r.error;
-    await logEvent('target_announcement', {target:p.username, message:msg});
-    flash('targetMsgFlash','ok',`✅ Message envoyé à ${p.pseudo||p.username} !`);
-    document.getElementById('targetMsg').value='';
-  }catch(e){ flash('targetMsgFlash','err','❌ Erreur: '+e.message); }
-}
-
-/* ════════════════════
-   ONGLET MAINTENANCE
-════════════════════ */
-async function setMaintenance(){
-  var minutes = parseInt(document.getElementById('maintDuration').value||'5',10);
-  var until = Date.now() + minutes*60000;
-  if(!confirm('Lancer maintenance de '+minutes+' min ?')) return;
-  try{
-    await logEvent('maintenance_set', {minutes, until});
-    flash('maintFlash','ok',`✅ Maintenance activée pour ${minutes} min. Fin: ${new Date(until).toLocaleTimeString()}`);
-    checkMaintStatus();
-  }catch(e){ flash('maintFlash','err','❌ Erreur: '+e.message); }
-}
-
-async function stopMaintenance(){
-  if(!confirm('Arrêter la maintenance ?')) return;
-  try{
-    await logEvent('maintenance_stop', {stopped_at:Date.now()});
-    flash('maintFlash','ok','✅ Maintenance terminée !');
-    checkMaintStatus();
-  }catch(e){ flash('maintFlash','err','❌ Erreur: '+e.message); }
-}
-
-async function checkMaintStatus(){
-  var el = document.getElementById('maintStatus');
-  if(!el||!_sb) return;
-  try{
-    var r = await _sb.from('admin_events')
-      .select('type,payload,created_at')
-      .in('type',['maintenance_set','maintenance_stop'])
-      .order('created_at',{ascending:false}).limit(1);
-    if(r.error||!r.data||r.data.length===0){
-      el.innerHTML='<span style="color:var(--green)">✅ Pas de maintenance en cours.</span>';
-      return;
-    }
-    var last = r.data[0];
-    if(last.type==='maintenance_stop'){
-      el.innerHTML='<span style="color:var(--green)">✅ Maintenance arrêtée.</span>';
-      return;
-    }
-    var payload = typeof last.payload==='string' ? JSON.parse(last.payload) : last.payload;
-    var until = payload && payload.until ? payload.until : 0;
-    var remaining = until - Date.now();
-    if(remaining <= 0){
-      el.innerHTML='<span style="color:var(--green)">✅ Maintenance expirée.</span>';
-    } else {
-      var m = Math.ceil(remaining/60000);
-      el.innerHTML=`<span style="color:var(--orange)">🛠 MAINTENANCE ACTIVE<br>Fin dans environ ${m} min<br><span style="font-size:10px;color:var(--muted)">Jusqu'à ${new Date(until).toLocaleString()}</span></span>`;
-    }
-  }catch(e){
-    el.innerHTML='<span style="color:var(--red)">Erreur: '+e.message+'</span>';
+// ══════════════════════════════════
+// ADMIN — HELPERS
+// ══════════════════════════════════
+function _serializeArrays(obj){
+  var o = {...obj};
+  ['friends','friend_requests','sent_requests','owned_chars','owned_weapons'].forEach(k => {
+    if(Array.isArray(o[k])) o[k] = JSON.stringify(o[k]);
+  });
+  if(typeof o.owned_skins === 'object' && o.owned_skins !== null && !Array.isArray(o.owned_skins)){
+    o.owned_skins = JSON.stringify(o.owned_skins);
   }
+  return o;
 }
-
-/* ════════════════════
-   ONGLET LOGS
-════════════════════ */
-const LOG_LABELS = {
-  give_player:'🎁 Give joueur', ban_player:'⛔ Ban', grant_admin:'👑 Give admin',
-  global_announcement:'🌍 Msg global', target_announcement:'📢 Msg ciblé',
-  maintenance_set:'🛠 Maint. activée', maintenance_stop:'✅ Maint. arrêtée',
-  shop_add_item:'🛒 Boutique item', give_kd:'☠ Give KD'
-};
-
-async function loadLogs(){
-  var el = document.getElementById('logsList');
-  el.innerHTML = '<p style="font-size:10px;color:var(--muted);padding:16px;">Chargement...</p>';
+function _deserializeArrays(obj){
+  if(!obj) return obj;
+  var o = {...obj};
+  ['friends','friend_requests','sent_requests','owned_chars','owned_weapons'].forEach(k => {
+    if(typeof o[k] === 'string'){ try{ o[k] = JSON.parse(o[k]); }catch(e){ o[k] = []; } }
+    if(!Array.isArray(o[k])) o[k] = [];
+  });
+  if(typeof o.owned_skins === 'string'){ try{ o.owned_skins = JSON.parse(o.owned_skins); }catch(e){ o.owned_skins = {}; } }
+  return o;
+}
+function normalizePlayerRow(row){
+  if(!row) return null;
+  var u = (row.username || '').toLowerCase();
+  return {
+    ...row,
+    username: u,
+    pseudo: (row.pseudo && String(row.pseudo).trim()) ? String(row.pseudo).trim().toUpperCase().slice(0,12) : u.toUpperCase().slice(0,12),
+    friendCode: row.friend_code || '------',
+    friends: Array.isArray(row.friends) ? row.friends : [],
+    owned_weapons: Array.isArray(row.owned_weapons) ? row.owned_weapons : ['pistol'],
+    owned_chars: Array.isArray(row.owned_chars) ? row.owned_chars : ['ryder'],
+    isAdmin: !!row.is_admin,
+    online: !!row.online,
+  };
+}
+async function _getPlayerByUsername(username){
+  var u = String(username||'').trim().toLowerCase();
+  if(!u) return null;
   try{
-    var r = await _sb.from('admin_events')
-      .select('*').order('created_at',{ascending:false}).limit(80);
-    if(r.error) throw r.error;
-    if(!r.data||r.data.length===0){
-      el.innerHTML='<p style="font-size:10px;color:var(--muted);padding:16px;">Aucun log.</p>';
-      return;
-    }
-    el.innerHTML = r.data.map(ev=>{
-      var payload = {};
-      try{ payload = typeof ev.payload==='string' ? JSON.parse(ev.payload) : (ev.payload||{}); }catch(e){}
-      var info = '';
-      if(payload.target) info += ' → '+payload.target;
-      if(payload.coins) info += ' | 💰 '+payload.coins;
-      if(payload.message) info += ' | "'+payload.message.slice(0,40)+'"';
-      if(payload.minutes) info += ' | '+payload.minutes+'min';
-      var ts = ev.created_at > 1e12 ? new Date(ev.created_at) : new Date(parseInt(ev.created_at));
-      var timeStr = ts.toLocaleDateString('fr')+' '+ts.toLocaleTimeString('fr');
-      return `<div class="log-item">
-        <span class="log-type">${LOG_LABELS[ev.type]||ev.type}</span>
-        <span style="color:var(--text);font-size:10px;">${info}</span>
-        <span class="log-time">${timeStr}</span>
-      </div>`;
-    }).join('');
-  }catch(e){
-    el.innerHTML=`<p style="font-size:10px;color:var(--red);padding:16px;">Erreur: ${e.message}</p>`;
-  }
+    var { data, error } = await sb.from('players').select('*').eq('username', u).single();
+    if(error || !data) return null;
+    return normalizePlayerRow(_deserializeArrays(data));
+  }catch(e){ return null; }
 }
+async function _updatePlayer(username, updates){
+  var u = String(username||'').trim().toLowerCase();
+  if(!u) return null;
+  var payload = _serializeArrays({...updates, username: u});
+  try{
+    var { error } = await sb.from('players').upsert(payload, { onConflict: 'username' });
+    if(error) throw error;
+    return await _getPlayerByUsername(u);
+  }catch(e){ return null; }
+}
+async function adminLogEvent(type, payload){
+  try{
+    await sb.from('admin_events').insert({ type, actor_username: ADMIN_ID, payload });
+  }catch(e){}
+}
+async function adminResolvePlayer(rawValue){
+  var raw = String(rawValue||'').trim();
+  if(!raw) return null;
+  var player = await _getPlayerByUsername(raw.toLowerCase());
+  if(player) return player;
+  try{
+    var { data } = await sb.from('players').select('*').eq('pseudo', raw.toUpperCase()).limit(1);
+    if(data && data.length > 0) return normalizePlayerRow(_deserializeArrays(data[0]));
+  }catch(e){}
+  return null;
+}
+
+// ══════════════════════════════════
+// ADMIN — ACTIONS
+// ══════════════════════════════════
+async function adminLookupPlayer(){
+  var raw = document.getElementById('adminPseudoInput').value || '';
+  var player = await adminResolvePlayer(raw);
+  if(!player){
+    ADMIN_PANEL_STATE.targetPlayer = null;
+    setAdminInfo('adminPlayerInfo', 'Joueur introuvable.', '#ff5252');
+    setAdminFlash('Joueur introuvable.', '#ff5252');
+    return;
+  }
+  ADMIN_PANEL_STATE.targetPlayer = player;
+  setAdminInfo('adminPlayerInfo',
+    'Pseudo: <span style="color:#ffd700">' + (player.pseudo||'-') + '</span><br>' +
+    'Username: <span style="color:#00d4ff">' + (player.username||'-') + '</span><br>' +
+    'Code ami: <span style="color:#00e676">' + (player.friendCode||'-') + '</span><br>' +
+    'Pièces: <span style="color:#ffd700">' + (player.coins||0) + '</span><br>' +
+    'Admin: <span style="color:' + (player.isAdmin?'#00e676':'#7a90b8') + '">' + (player.isAdmin?'oui':'non') + '</span><br>' +
+    'Online: <span style="color:' + (player.online?'#00e676':'#7a90b8') + '">' + (player.online?'oui':'non') + '</span>',
+    '#00d4ff'
+  );
+  setAdminFlash('Joueur chargé ✅', '#00e676');
+}
+
+async function adminGiveToPlayer(){
+  var player = ADMIN_PANEL_STATE.targetPlayer || await adminResolvePlayer(document.getElementById('adminPseudoInput').value || '');
+  if(!player){ setAdminFlash('Charge un joueur avant.', '#ff5252'); return; }
+  var coinsVal = parseInt(document.getElementById('adminCoinsInput').value || '0', 10) || 0;
+  var weaponId = document.getElementById('adminWeaponSelect').value || '';
+  var skinValue = document.getElementById('adminSkinSelect').value || '';
+  var charId = document.getElementById('adminCharacterSelect').value || '';
+  var updates = {};
+  if(coinsVal > 0) updates.coins = (player.coins||0) + coinsVal;
+  if(weaponId){
+    var ow = Array.isArray(player.owned_weapons) ? [...player.owned_weapons] : ['pistol'];
+    if(!ow.includes(weaponId)) ow.push(weaponId);
+    updates.owned_weapons = ow;
+  }
+  if(charId){
+    var oc = Array.isArray(player.owned_chars) ? [...player.owned_chars] : ['ryder'];
+    if(!oc.includes(charId)) oc.push(charId);
+    updates.owned_chars = oc;
+  }
+  if(skinValue){
+    var parts = skinValue.split(':');
+    var skinCharId = parts[0], skinId = parts[1];
+    var os = {};
+    if(player.owned_skins){
+      if(typeof player.owned_skins === 'string'){ try{ os = JSON.parse(player.owned_skins); }catch(e){ os = {}; } }
+      else if(typeof player.owned_skins === 'object' && !Array.isArray(player.owned_skins)) os = {...player.owned_skins};
+    }
+    var sl = Array.isArray(os[skinCharId]) ? [...os[skinCharId]] : [];
+    if(!sl.includes(skinId)) sl.push(skinId);
+    os[skinCharId] = sl;
+    updates.owned_skins = os;
+  }
+  var updated = await _updatePlayer(player.username, updates);
+  if(!updated){ setAdminFlash('Échec du give.', '#ff5252'); return; }
+  ADMIN_PANEL_STATE.targetPlayer = updated;
+  await adminLogEvent('give_player', { target:player.username, coins:coinsVal, weaponId, skinValue, charId });
+  setAdminFlash('Give effectué ✅', '#00e676');
+  await adminLookupPlayer();
+}
+
+async function adminGiveKD(){
+  var raw = document.getElementById('adminPseudoInput').value || '';
+  if(!raw){ setAdminFlash('Entrez un pseudo.', '#ff5252'); return; }
+  var player = await adminResolvePlayer(raw);
+  if(!player){ setAdminFlash('Joueur introuvable: ' + raw, '#ff5252'); return; }
+  var oc = Array.isArray(player.owned_chars) ? [...player.owned_chars] : ['ryder'];
+  if(!oc.includes('kd')) oc.push('kd');
+  var updated = await _updatePlayer(player.username, { owned_chars: oc });
+  if(!updated){ setAdminFlash('Échec give KD.', '#ff5252'); return; }
+  await adminLogEvent('give_kd', { target: player.username });
+  setAdminFlash('☠ KD donné à ' + (player.pseudo||player.username) + ' !', '#ff4444');
+  setAdminInfo('adminPlayerInfo', '☠ <span style="color:#ff4444">KD</span> donné à <span style="color:#ffd700">' + (player.pseudo||player.username) + '</span>', '#e8f0ff');
+}
+
+async function adminSendTargetAnnouncement(){
+  var player = ADMIN_PANEL_STATE.targetPlayer || await adminResolvePlayer(document.getElementById('adminPseudoInput').value || '');
+  var message = (document.getElementById('adminTargetMessage').value || '').trim();
+  if(!player || !message){ setAdminFlash('Charge un joueur et écris un message.', '#ff5252'); return; }
+  try{
+    await sb.from('admin_announcements').insert({ scope:'player', target_username:player.username, message, actor_username:ADMIN_ID });
+    await adminLogEvent('target_announcement', { target:player.username, message });
+    setAdminFlash('Annonce envoyée ✅', '#00e676');
+    setAdminInfo('adminPlayerInfo', 'Annonce envoyée à <span style="color:#ffd700">' + player.pseudo + '</span><br>' + message, '#00d4ff');
+  }catch(e){ setAdminFlash('Erreur envoi: ' + e.message, '#ff5252'); }
+}
+
+async function adminSendGlobalMessage(){
+  var message = (document.getElementById('adminGlobalMessage').value || '').trim();
+  if(!message){ setAdminFlash('Écris un message global.', '#ff5252'); return; }
+  try{
+    await sb.from('admin_announcements').insert({ scope:'global', target_username:null, message, actor_username:ADMIN_ID });
+    await adminLogEvent('global_announcement', { message });
+    setAdminFlash('Message global envoyé ✅', '#00e676');
+    setAdminInfo('adminSystemInfo', 'Annonce globale : <span style="color:#ffd700">' + message + '</span>', '#e8f0ff');
+  }catch(e){ setAdminFlash('Erreur: ' + e.message, '#ff5252'); }
+}
+
+function toggleAdminShopPrice(){
+  var isFree = document.getElementById('adminShopFree').checked;
+  var priceInput = document.getElementById('adminShopPrice');
+  priceInput.disabled = isFree;
+  priceInput.style.opacity = isFree ? '.4' : '1';
+  if(isFree) priceInput.value = '0';
+}
+
+async function adminRefreshShop(){
+  var randomSeed = Math.floor(Math.random() * 10000) + 100;
+  var now = Date.now();
+  var rotationId = 'admin_' + now + '_' + Math.floor(Math.random()*1000);
+  var shopData = { rotationId, nextRefresh: now + (10*60*60*1000), adminRefreshed: true, seed: randomSeed };
+  try{
+    var { error } = await sb.from('shop_state').upsert({ id:'global', data:shopData }, { onConflict:'id' });
+    if(error) throw error;
+    await adminLogEvent('shop_refresh', { rotationId, seed: randomSeed });
+    setAdminFlash('Boutique actualisée ✅', '#00e676');
+    setAdminInfo('adminSystemInfo', 'Boutique actualisée — rotation: <span style="color:#ffd700">' + rotationId + '</span>', '#e8f0ff');
+  }catch(e){ setAdminFlash('Erreur boutique: ' + e.message, '#ff5252'); }
+}
+
+async function adminAddSelectedShopItem(){
+  var value = document.getElementById('adminShopItemSelect').value || '';
+  if(!value){ setAdminFlash('Choisis un item.', '#ff5252'); return; }
+  var isFree = document.getElementById('adminShopFree').checked || false;
+  var rawPrice = document.getElementById('adminShopPrice').value || '';
+  var customPrice = rawPrice !== '' ? parseInt(rawPrice, 10) : null;
+  var entry = { value, free:isFree, price: isFree ? 0 : (customPrice !== null ? customPrice : null) };
+  try{
+    var { data: existing } = await sb.from('shop_state').select('data').eq('id','global').single();
+    var shopData = (existing && existing.data) ? existing.data : {};
+    if(!shopData.adminExtraItems) shopData.adminExtraItems = {};
+    var rotId = shopData.rotationId || 'default';
+    if(!Array.isArray(shopData.adminExtraItems[rotId])) shopData.adminExtraItems[rotId] = [];
+    shopData.adminExtraItems[rotId] = shopData.adminExtraItems[rotId].filter(e => (typeof e === 'string' ? e : e.value) !== value);
+    shopData.adminExtraItems[rotId].push(entry);
+    var { error } = await sb.from('shop_state').upsert({ id:'global', data:shopData }, { onConflict:'id' });
+    if(error) throw error;
+    await adminLogEvent('shop_add_item', { value, free:isFree, price:entry.price });
+    var priceLabel = isFree ? 'GRATUIT' : (customPrice !== null ? customPrice + ' pièces' : 'prix normal');
+    setAdminFlash('Item ajouté ✅', '#00e676');
+    setAdminInfo('adminSystemInfo', 'Item ajouté : <span style="color:#ffd700">' + value + '</span><br>Prix : <span style="color:#00d4ff">' + priceLabel + '</span>', '#e8f0ff');
+    document.getElementById('adminShopFree').checked = false;
+    document.getElementById('adminShopPrice').value = '';
+    toggleAdminShopPrice();
+  }catch(e){ setAdminFlash('Erreur: ' + e.message, '#ff5252'); }
+}
+
+async function adminSetMaintenance(){
+  var minutes = parseInt(document.getElementById('adminMaintenanceSelect').value || '5', 10) || 5;
+  var until = Date.now() + minutes * 60000;
+  try{
+    await adminLogEvent('maintenance_set', { minutes, until });
+    setAdminFlash('Maintenance lancée ✅', '#00e676');
+    setAdminInfo('adminSystemInfo',
+      'Maintenance lancée pour <span style="color:#ffd700">' + minutes + ' min</span><br>' +
+      'Fin prévue : <span style="color:#00d4ff">' + new Date(until).toLocaleTimeString('fr-FR') + '</span>', '#e8f0ff');
+    var stopBtn = document.getElementById('adminStopMaintenanceBtn');
+    if(stopBtn) stopBtn.style.display = 'block';
+    loadMaintenanceStatus();
+  }catch(e){ setAdminFlash('Erreur maintenance: ' + e.message, '#ff5252'); }
+}
+
+async function adminStopMaintenance(){
+  try{
+    await adminLogEvent('maintenance_stop', { stopped_at: Date.now() });
+    setAdminFlash('Maintenance arrêtée ✅', '#00d4ff');
+    setAdminInfo('adminSystemInfo', 'Maintenance arrêtée manuellement.', '#00e676');
+    var stopBtn = document.getElementById('adminStopMaintenanceBtn');
+    if(stopBtn) stopBtn.style.display = 'none';
+    loadMaintenanceStatus();
+  }catch(e){ setAdminFlash('Erreur: ' + e.message, '#ff5252'); }
+}
+
+async function adminBanPlayer(){
+  var raw = document.getElementById('adminBanPseudoInput').value || '';
+  var player = await adminResolvePlayer(raw);
+  if(!player){ setAdminFlash('Joueur à bannir introuvable.', '#ff5252'); return; }
+  var updated = await _updatePlayer(player.username, { banned:true, online:false });
+  if(!updated){ setAdminFlash('Ban impossible.', '#ff5252'); return; }
+  await adminLogEvent('ban_player', { target: player.username });
+  setAdminFlash('Joueur banni ✅', '#00e676');
+  setAdminInfo('adminModerationInfo',
+    'Banni : <span style="color:#ffd700">' + player.pseudo + '</span><br>' +
+    'Username : <span style="color:#00d4ff">' + player.username + '</span>', '#7a90b8');
+}
+
+async function adminGrantAdministrator(){
+  var raw = document.getElementById('adminGrantAdminInput').value || '';
+  var player = await adminResolvePlayer(raw);
+  if(!player){ setAdminFlash('Joueur introuvable.', '#ff5252'); return; }
+  var updated = await _updatePlayer(player.username, { is_admin: true });
+  if(!updated){ setAdminFlash('Impossible de donner admin.', '#ff5252'); return; }
+  await adminLogEvent('grant_admin', { target: player.username });
+  setAdminFlash('Droits admin donnés ✅', '#00e676');
+  setAdminInfo('adminModerationInfo',
+    'Admin ajouté : <span style="color:#ffd700">' + player.pseudo + '</span><br>' +
+    'Username : <span style="color:#00d4ff">' + player.username + '</span>', '#7a90b8');
+}
+
+function logout(){ location.reload(); }
 </script>
 </body>
 </html>
